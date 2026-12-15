@@ -23,13 +23,17 @@ jobs:
       - name: Add upstream remote
         run: git remote add upstream https://github.com/nicklockwood/SwiftFormat.git
 
-      - name: Configure union merge for generated files
+      - name: Configure union merge
         # Belt and braces: .gitattributes in the repo covers local rebases,
         # but during a replay the fork's .gitattributes may not be in the
         # tree yet, so register the attributes at the repo level too.
+        # CLAUDE.md and .gitignore are not generated: the fork appends its own
+        # sections to upstream's files, and union keeps both sides.
         run: |
           echo "Rules.md merge=union" >> .git/info/attributes
           echo "Sources/RuleRegistry.generated.swift merge=union" >> .git/info/attributes
+          echo "CLAUDE.md merge=union" >> .git/info/attributes
+          echo ".gitignore merge=union" >> .git/info/attributes
 
       - name: Fetch upstream
         run: git fetch upstream

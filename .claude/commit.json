@@ -1,0 +1,17 @@
+{
+  "prefix": {
+    "mode": "category",
+    "categories": {
+      "Rule": "a new formatting rule, one commit per rule",
+      "Fix": "a fix to an existing rule, its tests or the project; related fixes may share a commit"
+    }
+  },
+  "build": [
+    { "path": "SwiftFormat.xcodeproj", "scheme": "SwiftFormat (Framework)" }
+  ],
+  "test": [
+    { "path": "SwiftFormat.xcodeproj", "scheme": "SwiftFormat (Framework)" }
+  ],
+  "lint": false,
+  "branching": { "work": "direct", "merge": "squash", "pullRequest": "none", "remote": "origin" }
+}
