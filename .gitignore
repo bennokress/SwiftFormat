@@ -41,3 +41,46 @@ site/src/rules-prerelease.md
 site/src/assets/css/syntax.css
 site/src/_data/build.yml
 site/src/_data/develop.yml
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+## Git
+*.orig
+*.BACKUP.*
+*.BASE.*
+*.LOCAL.*
+*.REMOTE.*
+*_BACKUP_*.txt
+*_BASE_*.txt
+*_LOCAL_*.txt
+*_REMOTE_*.txt
+
+# Working state of Claude Code on this Mac: run state of implement-spec and its worktrees.
+.claude/implement-spec/
+.claude/worktrees/
+
+# Screenshots of other apps (mac-app-clone, mac-app-design-from-app). They show foreign design
+# and possibly private data, so they stay on this Mac.
+design/reference/
+
+# A checkout of the project wiki is kept here, so that everything belonging to this
+# project sits together on disk. It is a repository of its own, with its own remote,
+# and it never becomes part of this one.
+Wiki/
