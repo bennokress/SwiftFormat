@@ -165,7 +165,8 @@ final class MissingDocCommentsTests: XCTestCase {
             }
         }
         """
-        testFormatting(for: input, rule: .missingDocComments, exclude: [.privateSwiftUIDynamicProperties])
+        testFormatting(for: input, rule: .missingDocComments,
+                       exclude: [.privateSwiftUIDynamicProperties, .redundantMemberwiseInit])
     }
 
     func testCustomExemptNames() {

@@ -17,5 +17,6 @@ enum CustomDefaultExclusions {
         .modifierAfterMultilineBlock,
         .earlyReturn,
         .missingDocComments,
+        .noDefer,
     ]
 }
