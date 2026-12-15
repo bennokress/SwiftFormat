@@ -131,10 +131,8 @@ extension Formatter {
                 guard let end = endOfScope(at: scopeStart) else { return }
                 addLeadingBlankLineIfNeeded(in: ClosedRange(effectiveStart + 1 ..< end))
             }
-        } else {
-            if current > 1 {
-                removeLeadingBlankLinesIfPresent(in: range)
-            }
+        } else if current > 1 {
+            removeLeadingBlankLinesIfPresent(in: range)
         }
     }
 
@@ -151,10 +149,8 @@ extension Formatter {
                 guard let end = endOfScope(at: scopeStart) else { return }
                 addTrailingBlankLineIfNeeded(in: ClosedRange(effectiveStart + 1 ..< end))
             }
-        } else {
-            if current > 1 {
-                removeTrailingBlankLinesIfPresent(in: range)
-            }
+        } else if current > 1 {
+            removeTrailingBlankLinesIfPresent(in: range)
         }
     }
 }

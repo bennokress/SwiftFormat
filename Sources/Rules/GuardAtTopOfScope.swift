@@ -25,10 +25,14 @@ public extension FormatRule {
             guard !formatter.isIgnoredGuardScope(at: scopeStart) else { return }
 
             // Check if the guard is at the top of the scope
-            if formatter.isGuardAtTopOfBody(guardIndex, scopeStart: scopeStart) { return }
+            if formatter.isGuardAtTopOfBody(guardIndex, scopeStart: scopeStart) {
+                return
+            }
 
             // Skip if already marked (idempotency)
-            if formatter.hasGuardAtTopOfScopeMarker(near: guardIndex) { return }
+            if formatter.hasGuardAtTopOfScopeMarker(near: guardIndex) {
+                return
+            }
 
             // For single-line blocks, place marker at end of line to avoid
             // breaking inline blocks and causing cascading braces rule errors

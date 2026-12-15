@@ -17,7 +17,9 @@ public extension FormatRule {
     ) { formatter in
         formatter.forEach(.keyword("defer")) { deferIndex, _ in
             // Skip if already marked (idempotency)
-            if formatter.hasNoDeferMarker(near: deferIndex) { return }
+            if formatter.hasNoDeferMarker(near: deferIndex) {
+                return
+            }
 
             // For single-line enclosing blocks, place marker at end of line
             // to avoid breaking inline blocks (mirrors guardAtTopOfScope).

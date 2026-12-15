@@ -33,13 +33,17 @@ public extension FormatRule {
                 // Return as the last statement of an allowed scope is OK
                 if formatter.isLastReturnStatementInScope(
                     returnIndex: returnIndex, scopeStart: scopeStart
-                ) { return }
+                ) {
+                    return
+                }
             case .disallowed:
                 break
             }
 
             // Skip if already marked (idempotency)
-            if formatter.hasEarlyReturnMarker(before: returnIndex) { return }
+            if formatter.hasEarlyReturnMarker(before: returnIndex) {
+                return
+            }
 
             // For single-line blocks, place marker at end of line to avoid
             // breaking inline blocks and causing cascading braces rule errors

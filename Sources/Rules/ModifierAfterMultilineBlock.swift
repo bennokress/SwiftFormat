@@ -26,7 +26,9 @@ public extension FormatRule {
             guard !formatter.onSameLine(openBrace, prevIndex) else { return }
 
             // Skip if already marked (idempotency)
-            if formatter.hasModifierAfterMultilineBlockMarker(between: prevIndex, and: dotIndex) { return }
+            if formatter.hasModifierAfterMultilineBlockMarker(between: prevIndex, and: dotIndex) {
+                return
+            }
 
             // Violation — insert a FIXME comment
             formatter.insertModifierAfterMultilineBlockMarker(at: dotIndex, closeBrace: prevIndex)
