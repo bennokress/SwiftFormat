@@ -51,11 +51,19 @@ Report the scenario and details to the user before taking action.
 
   While older commits are replayed, the work tree holds an older `.gitattributes`, so its `merge=union` lines would apply too late.
 
+  `CLAUDE.md` and its link `AGENTS.md` belong to upstream alone, the fork's own instructions are in `.claude/rules/fork.md`. After the rebase this prints nothing:
+
+  ```bash
+  git diff --stat upstream/main HEAD -- CLAUDE.md AGENTS.md
+  ```
+
+  If it prints something, a fork commit changed one of the two files: name the commit from `git log upstream/main..HEAD -- CLAUDE.md AGENTS.md` to the user, with the proposal to move its text to `.claude/rules/fork.md`.
+
 ### 5. Handle conflicts
 
 When `git rebase upstream/main` exits with a non-zero code:
 
-1. List conflicted files with `git diff --name-only --diff-filter=U`
+1. List conflicted files with `git diff --name-only --diff-filter=U`. For `CLAUDE.md` and `AGENTS.md` take upstream's version without asking: `git checkout upstream/main -- CLAUDE.md AGENTS.md`. If no other file is left, run `git rebase --continue` and skip the steps below.
 2. Report the conflicted files to the user
 3. Ask the user using AskUserQuestion with two options:
    - **"Abort rebase"**: Run `git rebase --abort`, report aborted. Done.
