@@ -1,4 +1,3 @@
 Rules.md merge=union
 Sources/RuleRegistry.generated.swift merge=union
-CLAUDE.md merge=union
 .gitignore merge=union

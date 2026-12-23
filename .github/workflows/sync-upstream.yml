@@ -27,12 +27,13 @@ jobs:
         # Belt and braces: .gitattributes in the repo covers local rebases,
         # but during a replay the fork's .gitattributes may not be in the
         # tree yet, so register the attributes at the repo level too.
-        # CLAUDE.md and .gitignore are not generated: the fork appends its own
-        # sections to upstream's files, and union keeps both sides.
+        # .gitignore is not generated: the fork appends its own section to
+        # upstream's file, and union keeps both sides.
+        # CLAUDE.md is left out on purpose: it belongs to upstream alone, so a
+        # conflict there has to fail the run instead of being merged silently.
         run: |
           echo "Rules.md merge=union" >> .git/info/attributes
           echo "Sources/RuleRegistry.generated.swift merge=union" >> .git/info/attributes
-          echo "CLAUDE.md merge=union" >> .git/info/attributes
           echo ".gitignore merge=union" >> .git/info/attributes
 
       - name: Fetch upstream
