@@ -20,8 +20,7 @@ creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-do
 ## Where a new decision goes
 
 Read `.claude/rules/fork.md`, section "Wo Entschiedenes hingehört", before you record a decision, a
-research finding or a term, and before you name an ADR in code. It is the only place for these rules.
-Claude Code loads it at session start.
+research finding or a term, and before you name an ADR in code. Claude Code loads it at session start.
 
 ## Use the glossary's vocabulary
 

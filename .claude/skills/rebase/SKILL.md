@@ -64,8 +64,8 @@ Report the scenario and details to the user before taking action.
 When `git rebase upstream/main` exits with a non-zero code:
 
 1. List conflicted files with `git diff --name-only --diff-filter=U`. If `CLAUDE.md` or `AGENTS.md` is among them, a fork commit changed a file that belongs to upstream:
-   - Show the user that commit and its text with `git show REBASE_HEAD -- CLAUDE.md AGENTS.md`, with the proposal to move the text to `.claude/rules/fork.md`.
-   - Take upstream's version without asking: `git checkout upstream/main -- CLAUDE.md AGENTS.md`. The commit stays reachable by the hash you showed.
+   - Show the user every such commit up to this one and its text with `git log -p upstream/main..REBASE_HEAD -- CLAUDE.md AGENTS.md`, with the proposal to move the text to `.claude/rules/fork.md`.
+   - Take upstream's version without asking: `git checkout upstream/main -- CLAUDE.md AGENTS.md`. This drops the text of all of them, and the commits stay reachable by the hashes you showed.
    - If no other file is in conflict, run `git rebase --continue` and skip the steps below.
 2. Report the conflicted files to the user
 3. Ask the user using AskUserQuestion with two options:
