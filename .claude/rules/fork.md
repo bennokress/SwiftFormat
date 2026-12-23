@@ -16,10 +16,13 @@ deshalb an sein Ticket und nicht ins Wiki. Wird ein Befund für eine Entscheidun
 ihn die ADR über ihr Feld `Herkunft`.
 
 Der Klon liegt unter `Wiki/` im Wurzelverzeichnis, ist über `.gitignore` ausgeschlossen und ist ein
-eigenes Repository mit eigenem Remote. Eine ADR liest man dort als `Wiki/ADR-NNNN.md`. Die Regeln
-für Aufbau, Benennung und Verweise stehen in `Wiki/Home.md`, das Verzeichnis in
-`Wiki/ADR-Verzeichnis.md`. Geschrieben wird im Klon, und am selben Tag gepusht, sonst meckert der
-Repo-Abgleich.
+eigenes Repository mit eigenem Remote. Eine ADR liest man dort als `Wiki/ADR-NNNN.md`, das
+Verzeichnis ist `Wiki/ADR-Verzeichnis.md`.
+
+Eine neue ADR heißt: eine neue Seite im Klon, eine Zeile im Verzeichnis und ein Push am selben Tag,
+sonst meckert der Repo-Abgleich. Lies vor der ersten ADR `Wiki/Home.md`. Dort stehen die Regeln für
+Aufbau, Benennung und Verweise, und die Eigenheiten des Wikis (flacher Namensraum, Branch, tote Links
+ohne Meldung) lassen sich nicht erraten.
 
 **Im Code wird eine ADR nur bei ihrer Kennung genannt, nie verlinkt.** Also „ADR 0014" im Klartext,
 ohne Issue-Nummer und ohne URL. Die Nummer ist die dauerhafte Kennung, eine URL auf ein privates
